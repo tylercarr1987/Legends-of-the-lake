@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Legends of the Lake">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0c2c3f"/>
+      <stop offset="1" stop-color="#04121c"/>
+    </linearGradient>
+    <radialGradient id="moon" cx="0.35" cy="0.35" r="0.75">
+      <stop offset="0" stop-color="#fff7e2"/>
+      <stop offset="1" stop-color="#f5b73d"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <circle cx="200" cy="168" r="74" fill="url(#moon)"/>
+  <path d="M64 360c40-26 72-26 112 0s72 26 112 0 72-26 112 0 48 18 48 18v92H64z" fill="#2fd9c8" opacity="0.85"/>
+  <path d="M64 392c40-22 72-22 112 0s72 22 112 0 72-22 112 0 48 16 48 16v40H64z" fill="#119c92"/>
+</svg>

@@ -1,0 +1,14 @@
+{
+  "name": "Legends of the Lake",
+  "short_name": "Legends",
+  "description": "Bite forecast, catch log, and Ontario regulations for freshwater anglers.",
+  "start_url": "/today",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#04121c",
+  "theme_color": "#04121c",
+  "icons": [
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

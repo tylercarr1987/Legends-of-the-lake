@@ -1,0 +1,25 @@
+# Render Blueprint for Legends of the Lake.
+# Render → New → Blueprint → connect this repo. It reads this file, then prompts
+# for the secret env vars (they're not stored in the repo).
+services:
+  - type: web
+    name: legends-of-the-lake
+    runtime: node
+    plan: free # sleeps after ~15 min idle; bump to "starter" for always-on
+    buildCommand: npm install && npm run build
+    startCommand: npm start # `next start` binds to Render's $PORT automatically
+    healthCheckPath: /login # returns 200 (the app shell)
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      # Public (safe to expose) — set to your Supabase project values.
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      # Optional — enables AI species suggestions. Leave unset to skip.
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: SPECIES_MODEL
+        sync: false

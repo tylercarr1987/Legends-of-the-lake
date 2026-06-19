@@ -1,0 +1,131 @@
+@import 'tailwindcss';
+
+/* =============================================================================
+   Legends of the Lake — design tokens
+   Base: dark "deep water". Teal = water accent. Gold = peak windows / trophies /
+   Legend badges. Monospace for times & lengths ("instrument readout").
+   ========================================================================== */
+@theme {
+  --color-abyss: #04121c;
+  --color-deep: #07202f;
+  --color-surface: #0c2c3f;
+  --color-surface-2: #123a52;
+  --color-line: #1d4d68;
+
+  --color-ink: #eaf6fb;
+  --color-ink-dim: #9fc1d2;
+  --color-ink-faint: #5d8499;
+
+  --color-teal: #2fd9c8;
+  --color-teal-deep: #119c92;
+  --color-gold: #f5b73d;
+  --color-gold-deep: #c9871a;
+
+  /* species accents (§3) — one cohesive palette, reused everywhere */
+  --color-sp-pike: #6fae3f;
+  --color-sp-walleye: #d8a534;
+  --color-sp-laketrout: #4f7cc6;
+  --color-sp-crappie: #8a6fc4;
+  --color-sp-smallmouth: #b5762e;
+  --color-sp-largemouth: #3fae6b;
+  --color-sp-brooktrout: #d6663f;
+  --color-sp-other: #7a93a3;
+
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+
+  --radius-card: 1.25rem;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--color-abyss);
+  color: var(--color-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  /* base atmospheric gradient; Today screen overlays a time-of-day hero */
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(47, 217, 200, 0.08), transparent 55%),
+    linear-gradient(180deg, var(--color-abyss) 0%, #061826 100%);
+  background-attachment: fixed;
+  min-height: 100dvh;
+}
+
+/* data readouts: tight, tabular monospace */
+.readout {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* glass card used across the app */
+.card {
+  background: linear-gradient(180deg, rgba(18, 58, 82, 0.55), rgba(12, 44, 63, 0.55));
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(10px);
+}
+
+/* gentle page-load reveal (§17 motion) */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.reveal {
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* keep keyboard focus visible & legible (§17 a11y) */
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Leaflet basemap styling to fit the deep-water theme (§17) */
+.leaflet-container {
+  background: #0b1f2c;
+  font-family: inherit;
+}
+/* dark-tint ONLY the street tiles (scoped via the layer's className) so the
+   satellite imagery layer keeps its true colors */
+.tiles-dark {
+  filter: invert(1) hue-rotate(180deg) brightness(0.92) contrast(0.92) saturate(0.8);
+}
+.leaflet-control-attribution {
+  background: rgba(4, 18, 28, 0.7) !important;
+  color: var(--color-ink-faint) !important;
+}
+.leaflet-control-attribution a {
+  color: var(--color-ink-dim) !important;
+}
+
+/* hide scrollbars on horizontal scrollers but stay scrollable */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
